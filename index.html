@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>enter text here</title>
+<meta name="description" content="An interactive slideshow.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<main class="deck" id="deck" tabindex="0" role="region"
+      aria-roledescription="slideshow" aria-label="Slideshow, slide 1 of 5">
+
+  <section class="slide is-active" aria-roledescription="slide" aria-label="Slide 1 of 5">
+    <h1 class="title">enter text here</h1>
+  </section>
+
+  <section class="slide slide--invert" aria-roledescription="slide" aria-label="Slide 2 of 5" aria-hidden="true">
+    <p class="title">enter text here</p>
+  </section>
+
+  <section class="slide" aria-roledescription="slide" aria-label="Slide 3 of 5" aria-hidden="true">
+    <p class="title">enter text here</p>
+  </section>
+
+  <section class="slide slide--invert" aria-roledescription="slide" aria-label="Slide 4 of 5" aria-hidden="true">
+    <p class="title">enter text here</p>
+  </section>
+
+  <section class="slide" aria-roledescription="slide" aria-label="Slide 5 of 5" aria-hidden="true">
+    <p class="title">enter text here</p>
+  </section>
+
+</main>
+
+<div class="hud" aria-hidden="true">
+  <span class="hint">click to continue</span>
+  <span class="counter"><span id="position">1</span><span class="slash">/</span>5</span>
+</div>
+
+<script src="tracker.js" defer></script>
+<script src="slides.js" defer></script>
+</body>
+</html>
