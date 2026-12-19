@@ -1,8 +1,3 @@
-/* ---------------------------------------------------------------
-   Metadata record -> Formspree
-   Collects basic technical details about the visit and posts them
-   as a single JSON record. Runs once per browser session on load.
-   --------------------------------------------------------------- */
 (function () {
   'use strict';
 
@@ -12,7 +7,6 @@
   var SENT_KEY = 'slideshow.record.sent';
   var SESSION_KEY = 'slideshow.session';
 
-  /* ---------- small helpers ---------------------------------- */
 
   function read(store, key) {
     try { return store.getItem(key); } catch (e) { return null; }
@@ -48,8 +42,6 @@
     return id;
   }
 
-  /* ---------- collection ------------------------------------- */
-
   function fetchIp() {
     return fetch(IP_ENDPOINT, { cache: 'no-store' })
       .then(function (res) { return res.ok ? res.json() : null; })
@@ -68,15 +60,15 @@
       submitted_at: new Date().toISOString(),
       local_time: new Date().toString(),
 
-      /* network */
+     
       ip_address: ip || 'unavailable',
 
-      /* page */
+      
       page_url: location.href,
       page_title: document.title,
       referrer: document.referrer || 'direct',
 
-      /* software */
+    
       user_agent: text(nav.userAgent, 'unknown'),
       ua_brands: ua && ua.brands
         ? ua.brands.map(function (b) { return b.brand + ' ' + b.version; }).join(', ')
@@ -94,25 +86,25 @@
       cookies_enabled: text(nav.cookieEnabled, 'unknown'),
       do_not_track: text(nav.doNotTrack, 'unknown'),
 
-      /* display */
+     
       screen_resolution: screen.width + '\u00d7' + screen.height,
       available_screen: screen.availWidth + '\u00d7' + screen.availHeight,
       viewport: window.innerWidth + '\u00d7' + window.innerHeight,
       color_depth: text(screen.colorDepth, 'unknown') + '-bit',
       pixel_ratio: text(window.devicePixelRatio, 1),
 
-      /* device */
+      
       touch_points: text(nav.maxTouchPoints, '0'),
       cpu_cores: text(nav.hardwareConcurrency, 'unknown'),
       device_memory_gb: text(nav.deviceMemory, 'unknown'),
 
-      /* connection */
+      
       connection_type: text(conn.effectiveType, 'unknown'),
       connection_downlink: text(conn.downlink, 'unknown'),
       connection_rtt: text(conn.rtt, 'unknown'),
       data_saver: text(conn.saveData, 'unknown'),
 
-      /* performance */
+      
       page_load_ms: safe(function () {
         var entry = performance.getEntriesByType('navigation')[0];
         return entry ? Math.round(entry.duration) : 'unknown';
@@ -120,7 +112,7 @@
     };
   }
 
-  /* ---------- delivery --------------------------------------- */
+  
 
   function send(payload) {
     return fetch(ENDPOINT, {
